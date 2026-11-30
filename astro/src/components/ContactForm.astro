@@ -26,8 +26,9 @@ const {heading='Grow Your Business',id='enquiry'}=Astro.props;
   </form>
 </section>
 <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer>  for (const form of document.querySelectorAll<HTMLFormElement>('form.contact-form')) {
-    const status=form.querySelector<HTMLElement>('[data-enquiry-status]')!;
-    const button=form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const status=form.querySelector<HTMLElement>('[data-enquiry-status]');
+    const button=form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if(!status||!button)continue;
     let id='';
     form.addEventListener('submit',async event=>{
       event.preventDefault();
@@ -44,7 +45,7 @@ const {heading='Grow Your Business',id='enquiry'}=Astro.props;
         if(!response.ok||!result.ok)throw Error(result.message||'Unable to send your enquiry.');
         window.location.assign('/thank-you/');
       }catch(error){status.textContent=(error instanceof Error?error.message:'Unable to send your enquiry.')+' Please try again or contact us directly.';}
-      finally{button.disabled=false;(window as any).turnstile?.reset(form.querySelector('.cf-turnstile'));}
+      finally{button.disabled=false;try{Reflect.get(window,'turnstile')?.reset(form.querySelector('.cf-turnstile'));}catch{}}
     });
   }
 </script>
