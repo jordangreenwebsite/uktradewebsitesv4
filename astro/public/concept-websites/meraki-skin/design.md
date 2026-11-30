@@ -18,7 +18,7 @@ Minimal dependencies: no animation libraries, no frameworks in page, native CSS 
 
 ## Images and provenance
 - logo.webp: user-supplied original black circular tree and Meraki Skin wording, cropped and optimised.
-- share-preview.jpg: bespoke 1200 x 630 branded image using the supplied logo and editorial type.
+- share-preview.png: bespoke 1200 x 630 branded image using the supplied logo and editorial type.
 - Illustrative, remotely hosted Pexels images, NOT photographs of Meraki Skin: IDs 6629608, 3757952 and 6663360; Pexels free-to-use image library. Photos openly disclosed as illustrative on each image and in footer. Confirm their live loading before outreach, since hotlinked images require external availability.
 - No genuine business photographs supplied beyond the logo, and the source Timely page did not establish permission for any additional proprietary images.
 
