@@ -6,7 +6,7 @@ export const site = {
   favicon: '/wp-content/uploads/2026/03/cropped-UK-TRADE-WEbsites-1-32x32.png',
   email: 'uktradewebsites@gmail.com',
   whatsapp: 'https://wa.me/447789545807?text=' + encodeURIComponent("Hi, I'd like a free quote for a trade website."),
-  formAction: 'https://formspree.io/f/xpqjvloy',
+  formAction: 'https://portal.prunusmedia.com/api/public/owned-enquiry',
   // One shared login route for customers of UK Trade Websites and Prunus Media.
   // The Prunus portal's live email-code authentication still requires activation/verification.
   buyNowUrl: 'https://prunusmedia.com/buy-now/?brand=uk-trades',
