@@ -399,9 +399,8 @@ try{
    await page.goto('http://127.0.0.1:4321/contact-us/?package=Starter%20Website',{waitUntil:'domcontentloaded'});
    if((await page.locator('form.contact-form [name="package"]').first().inputValue())!=='Starter Website')errors.push('Legacy query-based package selection was not preserved');
    const action=await page.locator('form.contact-form').first().getAttribute('action');
-   if(action!=='https://formspree.io/f/xpqjvloy')errors.push('Formspree endpoint mismatch');
-   const redirect=await page.locator('form.contact-form [name="_redirect"]').first().inputValue();
-   if(redirect!=='https://uktradewebsites.co.uk/thank-you/')errors.push('Form success destination incorrect');
+   if(action!=='https://portal.prunusmedia.com/api/public/owned-enquiry')errors.push('Native enquiry endpoint mismatch');
+   if(!(await page.locator('form.contact-form .cf-turnstile[data-action="utw-contact"]').count()))errors.push('Turnstile widget missing');
   }
   await page.close();
  }
