@@ -137,6 +137,27 @@ footer{background:var(--plum);color:#f8eef6;padding:58px 5vw 23px}
 @media(max-width:480px){.concept-note{font-size:10px}.header-inner{height:77px;width:calc(100% - 9vw)}.brand{gap:7px}.brand img{width:65px;height:65px}.brand span{font-size:18px}.menu-toggle{width:43px;height:43px}.hero-content{padding:58px 6% 65px}.hero h1{font-size:clamp(2.85rem,12vw,3.65rem)}.hero-side{min-height:445px}.hero-caption{bottom:38px}.section{padding:75px 0}.service-row h3{font-size:1.7rem}.service-row{padding:21px 0}.ribbon{gap:13px 22px}.ribbon span{font-size:10px}.ribbon span+span:before{margin-right:10px}.about-art{min-height:370px;box-shadow:12px 12px 0 #e9ccdc}.about-art img{max-width:260px}.area{padding:22px}.footer-brand img{width:72px;height:72px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important;transform:none!important}.motion .reveal{opacity:1!important;transform:none!important}}
 @media(prefers-reduced-motion:no-preference){.hero h1,.hero-tag,.hero-text,.hero-buttons{animation:floatin .65s ease both}.hero-tag{animation-delay:.08s}.hero-text{animation-delay:.15s}.hero-buttons{animation-delay:.22s}@keyframes floatin{from{opacity:.7;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}}
+
+/* Fit long place names within their actual column, at every viewport. */
+.hero{grid-template-columns:minmax(0,56fr) minmax(0,44fr)}
+.hero-content{min-width:0;container-type:inline-size}
+.hero h1{font-size:clamp(2rem,9.4cqi,5.25rem);max-width:100%;line-height:1.12;overflow-wrap:anywhere;letter-spacing:-.035em}
+.hero-place{display:block;white-space:normal}
+.hero-side img{object-position:center 40%}
+.salon-editorial{background:#fcf9f4}
+.salon-editorial h2{max-width:16ch;margin-bottom:40px}
+.salon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.salon-photo{margin:0;min-width:0}
+.salon-image{aspect-ratio:4/5;position:relative;overflow:hidden;background:#e9d8d9}
+.salon-image img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .5s ease}
+.salon-photo:hover img{transform:scale(1.025)}
+.salon-photo figcaption{padding:22px 0 0}
+.salon-photo h3{font-size:clamp(1.5rem,2.5vw,2.3rem)}
+.salon-photo p{margin-top:9px;color:var(--muted);font-size:14px}
+.salon-disclosure{font-size:11px;color:var(--muted);margin-top:28px}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(1.85rem,9.4cqi,4.8rem)}.salon-grid{grid-template-columns:1fr 1fr}.salon-photo:last-child{grid-column:1/-1;max-width:520px}.salon-photo:last-child .salon-image{aspect-ratio:5/4}}
+@media(max-width:480px){.salon-grid{grid-template-columns:1fr}.salon-photo:last-child{grid-column:auto}.salon-photo:last-child .salon-image{aspect-ratio:4/5}.hero h1{font-size:clamp(1.7rem,9.4cqi,3rem)}}
+@media(prefers-reduced-motion:reduce){.salon-image img{transition:none!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -153,12 +174,12 @@ footer{background:var(--plum);color:#f8eef6;padding:58px 5vw 23px}
 <section class="hero">
 <div class="hero-content">
 <p class="hero-kicker">Experienced, friendly, colourful</p>
-<h1>Mobile Hairdresser in Carmarthenshire &amp; Swansea</h1>
+<h1>Mobile Hairdresser in <span class="hero-place">Carmarthenshire</span> &amp; Swansea</h1>
 <p class="hero-tag">Good hair days start with Tracey.</p>
 <p class="hero-text">Beautiful cuts, fresh colour, effortless styling and a warm, personal approach. Discover over 30 years of professional hairdressing experience with Hair by Tracey.</p>
 <div class="hero-buttons"><a href="https://prunusmedia.com/buy-now/?concept=hair-by-tracey" class="button pink">Own this website concept <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
 </div>
-<div class="hero-side"><img class="hero-img" src="https://images.pexels.com/photos/13771127/pexels-photo-13771127.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Illustrative editorial portrait of a woman with vibrant pink hair" width="900" height="1350" fetchpriority="high" decoding="async"><div class="hero-caption">Beautiful hair.<br>Beautifully you.</div><div class="photo-label">Illustrative photograph, not Tracey's work</div></div>
+<div class="hero-side"><img class="hero-img" src="https://images.pexels.com/photos/27604284/pexels-photo-27604284.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Illustrative studio portrait of a woman with glamorous long wavy brunette hair" width="900" height="1350" fetchpriority="high" decoding="async"><div class="hero-caption">Beautiful hair.<br>Beautifully you.</div><div class="photo-label">Illustrative photograph, not Tracey's work</div></div>
 </section>
 <div class="ribbon" aria-label="What Tracey offers"><span>Cut &amp; restyle</span><span>Colour &amp; highlights</span><span>Blow-dries &amp; styling</span><span>Mobile appointments</span></div>
 <section class="section"><div class="wrap intro">
@@ -174,6 +195,7 @@ footer{background:var(--plum);color:#f8eef6;padding:58px 5vw 23px}
 <div class="service-row reveal"><div class="service-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4c-3 4-3 7 0 10s3 5 0 7M12 3c-3 4-3 7 0 10s3 5 0 7M17 4c-3 4-3 7 0 10s3 5 0 7"/></svg></div><h3>Perms &amp; texture</h3><p>Perms and styling options for a look with shape, movement and personality.</p></div>
 </div>
 </div></section>
+<section class="section salon-editorial"><div class="wrap"><h2>From a fresh cut to a glamorous finish</h2><div class="salon-grid"><figure class="salon-photo"><div class="salon-image"><img src="https://images.pexels.com/photos/17784000/pexels-photo-17784000.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Hairdresser cutting a woman's hair with scissors and comb" width="900" height="1000" loading="lazy" decoding="async"><span class="photo-label">Illustrative photograph</span></div><figcaption><h3>Precision cuts</h3><p>A fresh shape and a finish that suits you.</p></figcaption></figure><figure class="salon-photo"><div class="salon-image"><img src="https://images.pexels.com/photos/14615063/pexels-photo-14615063.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Hair stylist using a round brush and hairdryer" width="900" height="1000" loading="lazy" decoding="async"><span class="photo-label">Illustrative photograph</span></div><figcaption><h3>Beautiful blow-dries</h3><p>Soft movement, volume and a polished finish.</p></figcaption></figure><figure class="salon-photo"><div class="salon-image"><img src="https://images.pexels.com/photos/20046793/pexels-photo-20046793.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Woman with beautifully styled wavy brunette hair" width="900" height="1000" loading="lazy" decoding="async"><span class="photo-label">Illustrative photograph</span></div><figcaption><h3>Effortless styling</h3><p>Elegant waves and beautifully finished hair.</p></figcaption></figure></div><p class="salon-disclosure">Inspiration photography, not photographs of Tracey's own work.</p></div></section>
 <section class="colour-feature">
 <div class="colour-photo"><img src="https://images.pexels.com/photos/3993312/pexels-photo-3993312.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Illustrative image of a professional hairdresser colouring a client's hair" width="1000" height="1200" loading="lazy" decoding="async"><span class="photo-label">Illustrative photograph, not Tracey's work</span></div>
 <div class="colour-copy reveal"><h2>Professional hair colouring with a personal touch</h2><p>A fresh all-over colour, face-framing highlights, soft lowlights or a root refresh. Tracey can help you explore a colour that makes you feel confident and comfortable.</p><a href="https://prunusmedia.com/buy-now/?concept=hair-by-tracey" class="button white">Buy this website design <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
