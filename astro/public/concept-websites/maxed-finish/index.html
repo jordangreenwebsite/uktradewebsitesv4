@@ -77,6 +77,58 @@ h1{font-size:clamp(46px,13vw,70px);line-height:1}.location{font-size:9px;margin-
 footer{display:block}footer a{display:block;margin-top:14px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.link{display:inline-flex;align-items:center;gap:23px;border-bottom:1px solid currentColor;padding:12px 0;font:600 11px/1.6 Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin-top:16px}
+.link:hover svg{transform:translateX(5px)}
+.about,.booking,.contact,.owner,.areas{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8vw;padding:8vw var(--pad)}
+.about{background:#151513;padding:0;gap:0}
+.about div{padding:7vw var(--pad)}
+.about figure{height:100%;min-height:490px}.about img{position:absolute;object-position:55% center;filter:saturate(.5)}
+.about p,.owner p{color:#d4cfc7;margin-top:22px}
+.about .link,.owner h2{color:var(--gold)}
+.areas,.contact{background:#eee7da;color:#231e18}
+.areas p,.contact p,.booking p{margin-top:24px}
+.districts{display:grid;grid-template-columns:1fr 1fr;column-gap:27px}
+.districts a,.reads a{border-bottom:1px solid #b9af9e;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:21px 0;font:500 clamp(24px,2.3vw,40px)/1.15 Editorial,Georgia,serif;letter-spacing:-.025em}
+.districts svg,.reads svg{flex:none}
+.districts a:hover svg,.reads a:hover svg{transform:translateX(4px)}
+.booking{background:#f9f6f0;color:#191813}
+.calendar{display:block;background:#171715;padding:clamp(18px,3.5vw,65px);color:#fff9ee;box-shadow:0 22px 40px #48352220}
+.month,.calendar .bottom,.panel>div{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.month{font:500 clamp(30px,3vw,50px) Editorial,Georgia,serif}
+.month svg{width:29px;height:29px;color:var(--gold)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin:25px 0;align-items:center;row-gap:6px}
+.days span,.days b{display:grid;place-items:center;min-height:38px;font:14px Arial,sans-serif}
+.days b{color:var(--gold);font-size:11px}.days span:hover{color:#151515;background:var(--gold)}
+.calendar .bottom{border-top:1px solid #fff3;padding-top:16px;color:var(--gold);font-size:12px}
+.guides{display:grid;grid-template-columns:43% 57%;background:#191919}.guides figure{min-height:450px}.guides img{position:absolute}
+.reads{padding:7vw var(--pad)}.reads h2{margin-bottom:24px}.reads a{border-color:#fff3;font-size:clamp(25px,2vw,38px)}.reads svg{color:var(--gold)}
+.contact{align-items:start;background:#f5f1e9}
+.contact h2{margin-bottom:24px}
+.contact .hint{font-size:13px;line-height:1.6;border-left:2px solid #a98249;padding-left:15px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px;min-width:0}
+label{font-size:13px;display:block;min-width:0}
+input,select,textarea{display:block;background:transparent;border:0;border-bottom:1px solid #968e81;border-radius:0;padding:10px 0;width:100%;font:16px/1.5 Arial,sans-serif;color:#1d1a16}
+textarea{resize:vertical;min-height:98px}input::placeholder,textarea::placeholder{color:#716b61;opacity:1}
+.wide{grid-column:1/-1}form .cta{justify-content:center;margin:0;background:#191918;color:white}
+form .cta:hover{background:#443a29}
+.owner{border-top:5px solid var(--gold);background:#101110}
+.owner small{margin:0 0 24px}.owner h2{font-size:clamp(43px,4.4vw,80px)}
+.panel{padding:clamp(19px,3vw,54px);background:#222321;border:1px solid #fff2;box-shadow:0 20px 40px #0003}
+.panel>div{border-bottom:1px solid #fff2;padding:18px 0;font-size:14px}
+.panel strong{font-weight:400;font-size:17px}.panel span{color:var(--gold);text-align:right;font-size:13px}
+.panel>div:first-child{padding-top:0}.panel>div:last-child{border:none;padding-bottom:0;align-items:end}
+.panel svg{width:50%;height:68px}.panel b{display:block;font-size:30px;line-height:1.25;font-weight:400}
+footer{line-height:1.7}
+@media(max-width:850px){
+.about,.areas,.booking,.guides,.owner,.contact{grid-template-columns:1fr}
+.about div,.reads,.areas,.booking,.contact,.owner{padding:60px var(--pad)}
+.about figure,.guides figure{min-height:60vw}.guides figure{order:2}
+.districts{column-gap:18px}.districts a{font-size:23px;gap:5px}.districts svg{width:16px}
+.booking,.owner,.contact{gap:36px}.areas{gap:16px}
+}
+@media(max-width:480px){form{grid-template-columns:1fr}.districts a{font-size:21px}.panel strong{font-size:14px}.days span{min-height:32px}}
+@media(max-width:365px){.districts{grid-template-columns:1fr}}
 </style></head>
 <body>
 <aside>Prepared by UK Trades &amp; Prunus Media <span>Website concept only — not the business's official website</span></aside>
@@ -85,7 +137,7 @@ footer{display:block}footer a{display:block;margin-top:14px}
 <div class="scene"><img src="hero.jpg" alt="" fetchpriority="high"></div>
 <header>
 <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Open menu"><i></i><span>Menu</span></button>
-<nav id="links" hidden><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Home</a><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Car valeting</a><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Interior deep cleans</a><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Pet hair removal</a><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Customer reviews</a><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Request a quote</a></nav>
+<nav id="links" hidden><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Services</a><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Areas</a><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish">About us</a><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Contact us</a><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Booking calendar</a><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Customer reviews</a><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Car care guides</a></nav>
 <a class="brand" href="https://prunusmedia.com/buy-now/?concept=maxed-finish"><img src="logo.jpeg" alt="Maxed Finish"></a>
 <a class="buy" href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Buy this website <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
 </header>
@@ -97,24 +149,80 @@ footer{display:block}footer a{display:block;margin-top:14px}
 <div class="proof"><div><b>100%</b>Recommended on Facebook</div><div><b>10+</b>Years of experience</div></div>
 </section>
 <section class="services">
-<figure><img src="wash.jpg" alt="Hand washing a car window with a soapy sponge" loading="lazy"></figure>
+<figure><img src="wash.jpg" alt="Cleaning a soapy car window by hand" loading="lazy"></figure>
 <div class="reveal"><h2>Valeting services</h2>
 <a class="row" href="https://prunusmedia.com/buy-now/?concept=maxed-finish"><div><h3>Interior deep cleaning</h3><p>Spilt drinks, muddy footwells or a mishap on a long journey? Tell Max which areas need extra attention.</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
 <a class="row" href="https://prunusmedia.com/buy-now/?concept=maxed-finish"><div><h3>Pet hair removal</h3><p>Dog hair can work its way into the boot lining and seat fabric. Send a photo so Max can see how much is embedded.</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
 <a class="row" href="https://prunusmedia.com/buy-now/?concept=maxed-finish"><div><h3>Full car valet</h3><p>For a clean inside and out, ask Max about combining an interior valet with an exterior wash.</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
-</div>
+<a href="https://prunusmedia.com/buy-now/?concept=maxed-finish" class="link">Explore all services <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
+</div></section>
+<section class="about">
+<div class="reveal"><h2>About Maxed Finish</h2>
+<p>Max brings more than ten years of experience to car valeting in Swindon. His customers bring him everything from a BMW 3 Series in need of a deep clean to a family car with dog hair embedded in the boot.</p>
+<p>When one owner explained that previous valets had left the fur behind, Max took on the boot as part of the clean. She said the whole car looked brand new afterwards.</p>
+<a class="link" href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Meet Max <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a></div>
+<figure><img loading="lazy" src="road.jpg" alt="A polished black Porsche on the road"></figure>
 </section>
+<section class="areas"><div class="reveal"><h2>Car valeting across Swindon</h2><p>Choose your part of Swindon to enquire about a valet. If you’re further afield, send your postcode to check coverage with Max.</p>
+<a class="link" href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Check your postcode <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a></div>
+<div class="districts reveal"><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish" aria-label="Enquire about valeting in Old Town">Old Town <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish" aria-label="Enquire about valeting in Wichelstowe">Wichelstowe <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish" aria-label="Enquire about valeting in West Swindon">West Swindon <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish" aria-label="Enquire about valeting in Stratton">Stratton <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish" aria-label="Enquire about valeting in Haydon Wick">Haydon Wick <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a><a href="https://prunusmedia.com/buy-now/?concept=maxed-finish" aria-label="Enquire about valeting in North Swindon">North Swindon <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a></div></section>
 <section class="reviews"><h2>Customer reviews</h2><p>100% recommend · 8 Facebook reviews</p>
 <div class="quotes">
 <article class="reveal"><blockquote>“He did an absolutely fantastic job getting my car looking brand new again.”</blockquote><small>Rob Riddell</small></article>
 <article class="reveal"><blockquote>“Max was happy to give it a go and the whole car, including the boot, look brand new!”</blockquote><small>Charley O'Neill</small></article>
 <article class="reveal"><blockquote>“Amazing deep clean of my BMW 3 Series.”</blockquote><small>Rob Frak</small></article>
-</div></section>
-<section class="close"><div class="reveal"><h2>Book a valet in Swindon</h2><p>Send Max your postcode, the make and model of your car and a few photos. Mention any stains or pet hair so he can allow enough time for the job.</p><a class="cta" href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Ask Max for a quote <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a></div>
-<figure><img loading="lazy" src="glass.jpg" alt="Water droplets on a freshly washed windscreen"></figure></section>
+</div><a class="link" href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Read all reviews <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a></section>
+<section class="booking">
+<div class="reveal"><h2>Booking calendar</h2><p>Planning a valet before a wedding, a road trip or a car sale? Request your preferred date and tell Max when you need the car back.</p><p>Max will confirm the price and timing with you before the appointment.</p>
+<a class="cta" href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Request a date <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a></div>
+<a href="https://prunusmedia.com/buy-now/?concept=maxed-finish" class="calendar reveal" aria-label="Preview booking calendar, opens website purchase page">
+<div class="month"><span id="month">Choose a date</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18M7 16h4"/></svg></div>
+<div class="days" aria-hidden="true"></div><div class="bottom">Calendar preview only · No live availability <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></div></a></section>
+<section class="guides">
+<figure><img loading="lazy" src="glass.jpg" alt="Water droplets on a freshly washed windscreen"></figure>
+<div class="reads reveal"><h2>Car care guides</h2>
+<a href="https://prunusmedia.com/buy-now/?concept=maxed-finish">How to keep dog hair out of your boot <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
+<a href="https://prunusmedia.com/buy-now/?concept=maxed-finish">What to do after a spill on a fabric seat <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
+<a href="https://prunusmedia.com/buy-now/?concept=maxed-finish">When is a deep clean worth it? <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
+<a class="link" href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Browse all guides <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a></div></section>
+<section class="contact">
+<div class="reveal"><h2>Contact Max</h2><p>For a quote, tell Max what you drive and which parts of the car need attention. If the car has seven seats or a particularly muddy boot, it helps to mention that too.</p>
+<p class="hint" id="demo">Demo form only. Use example details. Nothing is saved or sent to Max. The button opens the UK Trade Websites purchase page.</p>
+<a class="link" href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Contact us <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a></div>
+<form action="https://prunusmedia.com/buy-now/" method="get" autocomplete="off" aria-describedby="demo" novalidate>
+<input type="hidden" name="concept" value="maxed-finish">
+<label>Your name<input placeholder="Name" maxlength="80"></label>
+<label>Phone or email<input placeholder="How to reach you" maxlength="125"></label>
+<label>Swindon postcode<input placeholder="e.g. SN1" maxlength="10"></label>
+<label>Make and model<input placeholder="e.g. Ford Kuga" maxlength="90"></label>
+<label class="wide">Service<select><option>Choose a service</option><option>Full car valet</option><option>Interior deep cleaning</option><option>Pet hair removal</option><option>Help me choose</option></select></label>
+<label class="wide">Your message<textarea placeholder="Tell Max about your car and preferred date" maxlength="1000"></textarea></label>
+<button class="cta wide" type="submit">Request a quote <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button></form>
+</section>
 </main>
+<section class="owner" aria-label="Website package preview">
+<div class="reveal"><small>For Max · UK Trade Websites</small><h2>Your private website dashboard</h2>
+<p>See new enquiries in one place. When a customer asks a useful question, send it to our team as a blog idea and attach your own photos.</p><p>Once Google Search Console is connected, see how often your pages appear in Google, which searches bring people to your site and how many click through.</p>
+<a class="cta" href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Buy this website <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a></div>
+<div class="panel reveal"><div><strong>Maxed Finish</strong><span>Example data</span></div>
+<div>New enquiry<span>Full valet · SN1</span></div>
+<div>Blog idea<span>Pet hair in the boot</span></div>
+<div>Google impressions<span>1,240</span></div>
+<div><div>Google clicks<b>86</b>Last 28 days</div><svg viewBox="0 0 160 68" aria-hidden="true"><path d="M0 64H160M0 36H160M0 8H160" fill="none" stroke="#ffffff24"/><path d="M0 60L15 52L29 57L45 34L60 42L79 22L95 32L112 18L128 27L144 8L160 12" fill="none" stroke="#e5c292" stroke-width="2"/></svg></div></div></section>
 <footer>Maxed Finish · Website concept only. Vehicle photography is illustrative.<a href="https://prunusmedia.com/buy-now/?concept=maxed-finish">Buy this website from UK Trade Websites</a></footer>
 <script>
+const now=new Date(),year=now.getFullYear(),month=now.getMonth();
+document.querySelector('#month').textContent=now.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+const days=document.querySelector('.days');
+for(const label of ['Mo','Tu','We','Th','Fr','Sa','Su']){
+ const day=document.createElement('b');day.textContent=label;days.append(day);
+}
+for(let i=1;i<=new Date(year,month+1,0).getDate();i++){
+ const day=document.createElement('span');day.textContent=i;
+ if(i===1)day.style.gridColumnStart=1+(new Date(year,month,1).getDay()+6)%7;
+ days.append(day);
+}
+
 const menu=document.querySelector('.menu'),nav=document.querySelector('nav');
 function toggle(open){
  nav.hidden=!open;
