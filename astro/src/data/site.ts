@@ -33,9 +33,9 @@ export const packages = [
     items:['1–5 pages for your key business information','Mobile-friendly design using your logo and colours','Call-to-action buttons and an enquiry form','Initial page titles, descriptions and basic SEO setup','Standard hosting, SSL and basic technical upkeep']
   },
   {
-    name:'Trade Growth Website', pageRange:'5–9 pages', upfront:249, monthly:39, featured:true,
+    name:'Trade Growth Website', pageRange:'Up to 10 pages', upfront:249, monthly:39, featured:true,
     description:'More room to showcase your services and local work.',
-    items:['5–9 pages with individual service sections','More tailored design and page structure','Dedicated service-page SEO titles and descriptions','Internal links, enquiry forms and contact buttons','Standard hosting, SSL and basic technical upkeep']
+    items:['Up to 10 pages with individual service sections','More tailored design and page structure','Dedicated service-page SEO titles and descriptions','Internal links, enquiry forms and contact buttons','Standard hosting, SSL and basic technical upkeep']
   }
 ] as const;
 export const monthlyOnly = {
