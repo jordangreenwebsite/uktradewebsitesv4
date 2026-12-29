@@ -1,0 +1,24 @@
+<section id="analytics-consent" class="analytics-consent" aria-label="Analytics cookie preferences" hidden>
+  <div>
+    <p class="analytics-title">Your cookie choices</p>
+    <p>We use optional analytics cookies to understand how our website is used. They are off unless you accept. <a href="/privacy-policy/">Privacy policy</a></p>
+  </div>
+  <div class="analytics-actions">
+    <button type="button" data-analytics-choice="rejected">Reject analytics</button>
+    <button type="button" data-analytics-choice="accepted">Accept analytics</button>
+  </div>
+</section>
+<style>
+  .analytics-consent[hidden]{display:none}
+  .analytics-consent{position:fixed;z-index:1200;bottom:1rem;left:1rem;right:1rem;max-width:40rem;padding:1rem 1.25rem;background:#fff;color:#1e3a5f;border:1px solid #1e3a5f;border-radius:8px;box-shadow:0 4px 24px #0003;font-size:.95rem}
+  .analytics-consent p{margin:0 0 .6rem;line-height:1.55}
+  .analytics-title{font-weight:700;font-size:1.1rem}
+  .analytics-consent a{color:#1e3a5f;text-decoration:underline}
+  .analytics-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+  .analytics-actions button{flex:1;min-width:12rem;min-height:44px;padding:.7rem;border:1px solid #1e3a5f;background:#1e3a5f;color:#fff;border-radius:4px;font:inherit;font-weight:600;cursor:pointer}
+  .analytics-actions button:focus-visible{outline:3px solid #ff8c42;outline-offset:3px}
+  :global(.analytics-settings){border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:.5rem}
+  :global(.analytics-settings[hidden]){display:none}
+  @media(max-width:400px){.analytics-consent{left:.5rem;right:.5rem;bottom:.5rem;padding:.8rem}.analytics-actions button{min-width:0;flex-basis:100%}}
+</style>
+<script is:inline src="/assets/analytics-consent.js" defer></script>

@@ -2,11 +2,13 @@
 import { site } from '../data/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 import '../styles/global.css';
 interface Props { title: string; description?: string; path?: string; noindex?: boolean; schema?: Record<string, unknown> | Record<string, unknown>[]; image?: string; imageAlt?: string; }
 const { title, description=site.description, path=Astro.url.pathname, noindex=false, schema, image=site.logo, imageAlt }=Astro.props;
 const canonical=new URL(path,site.url).href;
 const imageUrl=new URL(image,site.url).href;
+const analyticsEligible=!noindex && (/^\/(?:websites-for-[a-z0-9-]+|blog(?:\/[a-z0-9-]+)?|our-work(?:\/residential-roofing-and-fascias)?|pricing|about-us|our-process|contact-us|privacy-policy)\/$/.test(path) || path==='/');
 const hoursAvailable = {
   '@type': 'OpeningHoursSpecification',
   dayOfWeek: site.contactHours.days.map(day => 'https://schema.org/' + day),
@@ -87,6 +89,7 @@ const jsonLd=JSON.stringify({'@context':'https://schema.org','@graph':graphs}).r
     <a class="skip-link" href="#main-content">Skip to content</a>
     <Header path={path}/>
     <main id="main-content"><slot/></main>
-    <Footer/>
+    <Footer analyticsEligible={analyticsEligible}/>
+    {analyticsEligible && <AnalyticsConsent/>}
   </body>
 </html>
