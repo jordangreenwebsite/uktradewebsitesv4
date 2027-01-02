@@ -111,6 +111,21 @@ for(const slug of ['residential-roofing-and-fascias','pp-power-detailing','respo
  if(!detail.includes('Measured Google search visibility')||!detail.includes('Google Search Console')||!detail.includes('not a count of website visits'))errors.push('Case-study measures must be clearly sourced: '+slug);
  if(!detail.includes('case-device')||!detail.includes('case-chart'))errors.push('Case study visual proof missing: '+slug);
 }
+for (const [page,target] of [
+ ['websites-for-roofers','our-work/residential-roofing-and-fascias'],
+ ['blog/what-makes-a-good-roofing-website','our-work/residential-roofing-and-fascias'],
+ ['blog/should-a-trade-website-show-prices','our-work/pp-power-detailing'],
+ ['our-process','our-work/response-training'],
+ ['pricing','our-work/residential-roofing-and-fascias'],
+ ['pricing','our-work/pp-power-detailing'],
+ ['pricing','our-work/response-training'],
+ ['our-work/residential-roofing-and-fascias','websites-for-roofers'],
+ ['our-work/pp-power-detailing','blog/should-a-trade-website-show-prices'],
+ ['our-work/response-training','our-process']
+]) {
+ const html=fs.readFileSync(path.join(root,page,'index.html'),'utf8');
+ if(!html.includes('href="/'+target+'/"'))errors.push('Missing contextual case study link: '+page+' to '+target);
+}
 const galleryHtml=fs.readFileSync(path.join(root,'our-work','concepts','index.html'),'utf8');
 if(!galleryHtml.includes('Design concept')||!galleryHtml.includes('See concept build'))errors.push('Concept gallery content missing');
 const conceptLinks=[...galleryHtml.matchAll(/href="https:\/\/uktradewebsites\.co\.uk\/concept-websites\/([a-z0-9-]+)\/"/g)].map(hit=>hit[1]);

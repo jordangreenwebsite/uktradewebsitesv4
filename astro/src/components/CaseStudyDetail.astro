@@ -33,7 +33,9 @@ const format=(n:number)=>n.toLocaleString('en-GB');
   </section>
   <section class="case-narrative container">
    <div class="case-narrative-lead"><h2>The brief</h2><p>{study.brief}</p></div>
-   <div><h2>What we built</h2><p>{study.approach}</p><ul class="case-deliverables">{study.services.map(service=><li>{service}</li>)}</ul></div>
+   <div><h2>What we built</h2><p>{study.approach}</p>
+    {roofing?<p>Planning something similar? Explore our <a href="/websites-for-roofers/">website design for roofers</a> and <a href="/blog/what-makes-a-good-roofing-website/">practical roofing website guide</a>.</p>:study.slug==='pp-power-detailing'?<p>For businesses with packages or fixed prices, our <a href="/blog/should-a-trade-website-show-prices/">guide to showing prices on a trade website</a> explains the options.</p>:<p>Learn more about how our team plans a website in the <a href="/our-process/">website design and launch process</a>.</p>}
+    <ul class="case-deliverables">{study.services.map(service=><li>{service}</li>)}</ul></div>
   </section>
   {roofing?<RoofingCaseStudy id="roofing-case-study-details"/>:
    study.before?<section class="case-archived"><div class="container"><h2>Before and after</h2><div class="case-comparison-grid"><figure><img src={study.before} width="1440" height={study.beforeHeight??580} loading="lazy" alt={'Original '+study.name+' website'}/><figcaption>Original website, reconstructed from archived public-page files</figcaption></figure><figure><img src={study.image} width="1440" height={study.imageHeight} loading="lazy" alt={study.imageAlt}/><figcaption>Rebuilt website</figcaption></figure></div><p>{study.oldNote}</p></div></section>:

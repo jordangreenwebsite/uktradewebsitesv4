@@ -64,4 +64,6 @@ Google's [SEO starter guide](https://developers.google.com/search/docs/fundament
 
 If people can identify the right service, see credible examples, understand your coverage and contact you easily, the site is doing the important jobs.
 
+For an example of this approach in practice, see our [Residential Roofing & Fascias website redesign case study](/our-work/residential-roofing-and-fascias/), which includes genuine before-and-after website screenshots and a dated Google search visibility comparison.
+
 UK Trade Websites builds straightforward, search-ready websites for tradespeople. If you are planning a new roofing website or improving an existing one, [tell us what you need](/contact-us/).

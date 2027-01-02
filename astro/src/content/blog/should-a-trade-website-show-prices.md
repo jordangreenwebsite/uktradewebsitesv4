@@ -12,7 +12,7 @@ One of the most common questions when building a trade website is whether to put
 
 ## When a fixed price makes sense
 
-A standard service with a defined scope may be suitable for a fixed price. For instance, a valeting business could list a package by vehicle size, provided the price and inclusions genuinely apply. Describe any exceptions and what the customer needs to tell you before booking.
+A standard service with a defined scope may be suitable for a fixed price. For instance, a valeting business could list a package by vehicle size, provided the price and inclusions genuinely apply. Describe any exceptions and what the customer needs to tell you before booking. Our [PP Power Detailing website case study](/our-work/pp-power-detailing/) shows how we structured a mobile valeting website around services, pricing and booking.
 
 ## When to use a starting price or an estimate
 
