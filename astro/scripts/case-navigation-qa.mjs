@@ -9,8 +9,8 @@ try{
  const origin='http://127.0.0.1:'+port;
  for(let i=0;i<30;i++){try{if((await fetch(origin)).ok)break}catch{}await new Promise(r=>setTimeout(r,200))}
  browser=await chromium.launch({headless:true,...(process.env.QA_CHROMIUM_PATH?{executablePath:process.env.QA_CHROMIUM_PATH}:{}),args:['--no-sandbox','--disable-dev-shm-usage']});
- const paths=['/','/our-work/','/our-work/concepts/',...cases.map(slug=>'/our-work/'+slug+'/')];
- const navLinks=['/pricing/','/our-work/','/our-work/#case-studies','/our-work/concepts/','/our-process/','/about-us/','/contact-us/','/blog/','https://prunusmedia.com/client-login/','https://prunusmedia.com/buy-now/?brand=uk-trades'];
+ const paths=['/','/our-work/','/case-studies/','/our-work/concepts/',...cases.map(slug=>'/our-work/'+slug+'/')];
+ const navLinks=['/pricing/','/our-work/','/case-studies/','/our-work/concepts/','/our-process/','/about-us/','/contact-us/','/blog/','https://prunusmedia.com/client-login/','https://prunusmedia.com/buy-now/?brand=uk-trades'];
  for(const width of [320,390,768,1100,1101,1440]){
   const page=await browser.newPage({viewport:{width,height:width<=390?568:900}});
   await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
@@ -39,7 +39,7 @@ try{
     const final=nav.locator('a.mobile-whatsapp');await final.scrollIntoViewIfNeeded();
     assert.ok(await final.isVisible()&&await final.evaluate(e=>{const b=e.getBoundingClientRect();return b.bottom<=window.innerHeight&&b.top>=0}),route+' bottom action unavailable');
    }else{
-    for(const href of ['/our-work/','/our-work/#case-studies','/our-work/concepts/'])assert.ok(await nav.locator('a[href="'+href+'"]').isVisible(),href);
+    for(const href of ['/our-work/','/case-studies/','/our-work/concepts/'])assert.ok(await nav.locator('a[href="'+href+'"]').isVisible(),href);
    }
    await page.keyboard.press('Escape');assert.ok(!(await details.evaluate(e=>e.open)),route+' Escape did not close');
    await summary.click();await page.waitForTimeout(120);await page.mouse.click(4,Math.floor(page.viewportSize().height/2));assert.ok(!(await details.evaluate(e=>e.open)),route+' outside click did not close');

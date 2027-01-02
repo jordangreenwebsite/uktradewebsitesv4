@@ -2,7 +2,7 @@ import {spawn} from 'node:child_process';
 import {chromium} from 'playwright';
 import {readdirSync} from 'node:fs';
 const blogSlugs=readdirSync(new URL('../src/content/blog/',import.meta.url)).filter(name=>name.endsWith('.md')).map(name=>name.slice(0,-3));
-const paths=['/','/about-us/','/contact-us/','/our-work/','/our-work/concepts/','/our-work/residential-roofing-and-fascias/','/our-work/pp-power-detailing/','/our-work/response-training/','/our-process/',
+const paths=['/','/about-us/','/contact-us/','/our-work/','/case-studies/','/our-work/concepts/','/our-work/residential-roofing-and-fascias/','/our-work/pp-power-detailing/','/our-work/response-training/','/our-process/',
  '/pricing/','/privacy-policy/','/thank-you/','/websites-for-plumbers/','/websites-for-electricians/',
  '/websites-for-window-cleaners/','/websites-for-painters/','/websites-for-floor-cleaners/',
  '/websites-for-roofers/','/websites-for-builders/','/websites-for-landscapers/',
@@ -301,7 +301,7 @@ try{
       if(!(await page.locator('[data-project-tabs] [role="tabpanel"]').nth(1).locator('.work-project-preview img').count()))errors.push('Roofing project should show the actual screenshot');
 
     }
-    if(path==='/'||path==='/our-work/'||path==='/our-work/residential-roofing-and-fascias/'){
+    if(path==='/'||path==='/our-work/residential-roofing-and-fascias/'){
       const roofing=await page.evaluate(async()=>{
         const section=document.querySelector('.roofing-story');
         const panes=section?[...section.querySelectorAll('.roofing-screenshot-scroll')]:[];

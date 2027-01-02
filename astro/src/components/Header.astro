@@ -17,10 +17,10 @@ const {path='/'}=Astro.props;
         </div>
       </details>
       <details class="desktop-work-menu">
-        <summary class:list={[{'active':path.startsWith('/our-work/')}]} >Our Work <svg class="nav-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <summary class:list={[{'active':path.startsWith('/our-work/')||path==='/case-studies/'}]} >Our Work <svg class="nav-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="info-dropdown" role="group" aria-label="Work and designs">
           <a href="/our-work/" aria-current={path==='/our-work/'?'page':undefined}>All projects</a>
-          <a href="/our-work/#case-studies">Case Studies</a>
+          <a href="/case-studies/" aria-current={path==='/case-studies/'?'page':undefined}>Case Studies</a>
           <a href="/our-work/concepts/" aria-current={path==='/our-work/concepts/'?'page':undefined}>Concept website designs</a>
         </div>
       </details>
@@ -50,7 +50,7 @@ const {path='/'}=Astro.props;
           </div>
         </details>
         <a href="/our-work/" aria-current={path==='/our-work/'?'page':undefined}>Our Work</a>
-        <a href="/our-work/#case-studies">Case Studies</a>
+        <a href="/case-studies/" aria-current={path==='/case-studies/'?'page':undefined}>Case Studies</a>
         <a href="/our-work/concepts/" aria-current={path==='/our-work/concepts/'?'page':undefined}>Concept Website Designs</a>
         <a href="/our-process/" aria-current={path==='/our-process/'?'page':undefined}>Our Process</a>
         <details class="mobile-info-menu">

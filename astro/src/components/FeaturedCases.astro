@@ -1,13 +1,13 @@
 ---
 import {caseStudies,casePath} from '../data/case-studies';
-interface Props {id?:string; compact?:boolean;}
-const {id='case-studies',compact=false}=Astro.props;
+interface Props {id?:string; compact?:boolean; teaser?:boolean;}
+const {id='case-studies',compact=false,teaser=false}=Astro.props;
 ---
 <section class:list={['featured-cases',{'featured-cases--compact':compact}]} id={id} aria-labelledby={id+'-heading'}>
  <div class="container">
   <div class="case-hub-intro">
-   <div><h2 id={id+'-heading'}>Real website rebuilds and search visibility</h2><p>Three real projects from the team behind UK Trade Websites and Prunus Media. Explore the original design evidence, live websites and dated search visibility figures.</p></div>
-   {id!=='case-studies'&&<a href="/our-work/#case-studies" class="btn btn-outline">Browse all case studies</a>}
+   <div><h2 id={id+'-heading'}>{teaser?'Website redesign case studies':'Real website rebuilds and search visibility'}</h2><p>{teaser?'See three completed website projects and their measured search visibility in our dedicated case studies.':'Three real projects from the team behind UK Trade Websites and Prunus Media. Explore the original design evidence, live websites and dated search visibility figures.'}</p></div>
+   {teaser&&<a href="/case-studies/" class="btn btn-outline">View all case studies</a>}
   </div>
   <div class="case-card-list">
    {caseStudies.map(study=><article class="case-feature-card" style={'--case-accent:'+study.accent}>
@@ -19,13 +19,13 @@ const {id='case-studies',compact=false}=Astro.props;
      <p class="case-sector">{study.sector}</p>
      <h3><a href={casePath(study.slug)}>{study.name}</a></h3>
      <p>{study.headline}</p>
-     <div class="case-feature-metric"><strong>+{study.increase}%</strong><span>Google search impressions<br/><small>3–30 Dec vs 5 Nov–2 Dec 2026</small></span></div>
+     {!teaser&&<div class="case-feature-metric"><strong>+{study.increase}%</strong><span>Google search impressions<br/><small>3–30 Dec vs 5 Nov–2 Dec 2026</small></span></div>}
      <a href={casePath(study.slug)} class="btn btn-primary">Read case study</a>
      <a href={study.website} class="case-live-link" target="_blank" rel="noopener noreferrer">Visit live website</a>
     </div>
    </article>)}
   </div>
-  <p class="case-caption">Source: Google Search Console, equal 28-day periods. Impressions measure appearances in Google search results, not website visits, enquiries or sales.</p>
+  {teaser?<div class="text-center" style="margin-top:30px"><a href="/case-studies/" class="btn btn-primary">View all case studies</a></div>:<p class="case-caption">Source: Google Search Console, equal 28-day periods. Impressions measure appearances in Google search results, not website visits, enquiries or sales.</p>}
  </div>
 </section>
 <style>

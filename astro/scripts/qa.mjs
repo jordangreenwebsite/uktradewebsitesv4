@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const root=path.resolve(process.cwd(),'dist');
-const pages=['','about-us','contact-us','our-work','our-work/concepts','our-work/residential-roofing-and-fascias','our-work/pp-power-detailing','our-work/response-training','our-process','pricing','privacy-policy','thank-you',
+const pages=['','about-us','contact-us','our-work','case-studies','our-work/concepts','our-work/residential-roofing-and-fascias','our-work/pp-power-detailing','our-work/response-training','our-process','pricing','privacy-policy','thank-you',
  'websites-for-plumbers','websites-for-electricians','websites-for-window-cleaners','websites-for-painters',
  'websites-for-floor-cleaners','websites-for-roofers','websites-for-builders','websites-for-landscapers',
  'websites-for-plasterers','websites-for-driveway-cleaners','websites-for-pressure-washers',
@@ -73,7 +73,7 @@ for(const asset of ['before.jpg','after.jpg','after-menu.png']){
  const assetPath=path.join(root,'case-studies','roofing',asset);
  if(!fs.existsSync(assetPath)||fs.statSync(assetPath).size<1000)errors.push('Missing real roofing case study image: '+asset);
 }
-for(const page of ['','our-work','our-work/residential-roofing-and-fascias']){
+for(const page of ['','our-work/residential-roofing-and-fascias']){
  const html=fs.readFileSync(path.join(root,page,'index.html'),'utf8');
  for(const asset of ['/case-studies/roofing/before.jpg','/case-studies/roofing/after.jpg','/case-studies/roofing/after-menu.png']){
   if(!html.includes(asset))errors.push('Roofing comparison missing '+asset+' on '+page);
@@ -101,13 +101,17 @@ const privacyHtml=fs.readFileSync(path.join(root,'privacy-policy','index.html'),
 if(!privacyHtml.includes('<!--email_off-->')||!privacyHtml.includes('<!--/email_off-->'))errors.push('Privacy policy email must be protected from Cloudflare rewriting');
 
 const ourWorkHtml=fs.readFileSync(path.join(root,'our-work','index.html'),'utf8');
+const caseHub=fs.readFileSync(path.join(root,'case-studies','index.html'),'utf8');
+if(!ourWorkHtml.includes('id="case-studies"')||!ourWorkHtml.includes('href="/case-studies/"'))errors.push('Our Work case study teaser and gateway missing');
+if(!caseHub.includes('Google search impressions')||!caseHub.includes('Source: Google Search Console'))errors.push('Case study hub missing evidenced results');
+if(!indexHtml.includes('href="/case-studies/"'))errors.push('Homepage case study hub link missing');
 if(!ourWorkHtml.includes('role="tablist"'))errors.push('Our Work project tabs missing');
 if((ourWorkHtml.match(/<button\b[^>]*role="tab"/g)||[]).length!==25)errors.push('Our Work must contain 25 project tabs');
 if(!ourWorkHtml.includes('Route 8 Barbers')||!ourWorkHtml.includes('href="/our-work/concepts/"'))errors.push('Route 8 feature or concept gallery link missing');
 for(const slug of ['residential-roofing-and-fascias','pp-power-detailing','response-training']){
  const route='/our-work/'+slug+'/';
  const detail=fs.readFileSync(path.join(root,'our-work',slug,'index.html'),'utf8');
- if(!ourWorkHtml.includes('href="'+route+'"')||!indexHtml.includes('href="'+route+'"'))errors.push('Case study discovery link missing: '+slug);
+ if(!ourWorkHtml.includes('href="'+route+'"')||!indexHtml.includes('href="'+route+'"')||!caseHub.includes('href="'+route+'"'))errors.push('Case study discovery link missing: '+slug);
  if(!detail.includes('Measured Google search visibility')||!detail.includes('Google Search Console')||!detail.includes('not a count of website visits'))errors.push('Case-study measures must be clearly sourced: '+slug);
  if(!detail.includes('case-device')||!detail.includes('case-chart'))errors.push('Case study visual proof missing: '+slug);
 }
