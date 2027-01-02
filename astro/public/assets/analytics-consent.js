@@ -4,7 +4,7 @@
   const key = 'utw-analytics-consent-v1';
   const origin = 'https://uktradewebsites.co.uk';
   const path = location.pathname;
-  const eligible = path === '/' || /^\/(?:websites-for-[a-z0-9-]+|blog(?:\/[a-z0-9-]+)?|our-work(?:\/residential-roofing-and-fascias)?|pricing|about-us|our-process|contact-us|privacy-policy)\/$/.test(path);
+  const eligible = path === '/' || /^\/(?:websites-for-[a-z0-9-]+|blog(?:\/[a-z0-9-]+)?|our-work(?:\/(?:residential-roofing-and-fascias|pp-power-detailing|response-training))?|pricing|about-us|our-process|contact-us|privacy-policy)\/$/.test(path);
   const canonical = document.querySelector('link[rel="canonical"]');
   const robots = document.querySelector('meta[name="robots"]');
   if (location.origin !== origin || !eligible || !canonical || canonical.href !== origin + path || !robots || /noindex/i.test(robots.content)) return;

@@ -2,7 +2,7 @@ import {spawn} from 'node:child_process';
 import {chromium} from 'playwright';
 import {readdirSync} from 'node:fs';
 const blogSlugs=readdirSync(new URL('../src/content/blog/',import.meta.url)).filter(name=>name.endsWith('.md')).map(name=>name.slice(0,-3));
-const paths=['/','/about-us/','/contact-us/','/our-work/','/our-work/concepts/','/our-work/residential-roofing-and-fascias/','/our-process/',
+const paths=['/','/about-us/','/contact-us/','/our-work/','/our-work/concepts/','/our-work/residential-roofing-and-fascias/','/our-work/pp-power-detailing/','/our-work/response-training/','/our-process/',
  '/pricing/','/privacy-policy/','/thank-you/','/websites-for-plumbers/','/websites-for-electricians/',
  '/websites-for-window-cleaners/','/websites-for-painters/','/websites-for-floor-cleaners/',
  '/websites-for-roofers/','/websites-for-builders/','/websites-for-landscapers/',
@@ -18,7 +18,7 @@ try{
   await new Promise(r=>setTimeout(r,300));
  }
  if(!ready)throw new Error('Preview HTTP server failed to start');
- browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ browser=await chromium.launch({headless:true,...(process.env.QA_CHROMIUM_PATH?{executablePath:process.env.QA_CHROMIUM_PATH}:{}),args:['--no-sandbox']});
  for(const width of [390,768,1101,1440]){
   const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
   let contactFormReference=null;
@@ -275,7 +275,7 @@ try{
         visiblePanels:[...document.querySelectorAll('[data-project-tabs] [role="tabpanel"]')].filter(node=>!node.hasAttribute('hidden')).length,
         firstProject:document.querySelector('[data-project-tabs] [role="tabpanel"]:not([hidden]) h3')?.textContent?.trim()
       }));
-      if(portfolioFacts.tabs!==24||portfolioFacts.panels!==24)errors.push('Our Work should have 24 matched project tabs and panels');
+      if(portfolioFacts.tabs!==25||portfolioFacts.panels!==25)errors.push('Our Work should have 25 matched project tabs and panels');
       if(portfolioFacts.activeTabs!==1||portfolioFacts.visiblePanels!==1)errors.push('Our Work should show one selected project at a time');
       if(portfolioFacts.firstProject!=='J Piper Cleaning Services')errors.push('Our Work first portfolio project mismatch');
       const secondTab=page.locator('[data-project-tabs] [role="tab"]').nth(1);
@@ -298,7 +298,7 @@ try{
       if(visualFacts.missing===0)errors.push('Our Work should exercise at least one status gradient card');
       if(visualFacts.bad>0)errors.push('Our Work has '+visualFacts.bad+' incomplete gradient preview cards');
       if(visualFacts.legacyText)errors.push('Our Work still displays the old no-image placeholder wording');
-      if(!(await page.locator('[data-project-tabs] [role="tabpanel"]').nth(1).locator('.work-project-noimage--live').count()))errors.push('Roofing project should show the live-work gradient card');
+      if(!(await page.locator('[data-project-tabs] [role="tabpanel"]').nth(1).locator('.work-project-preview img').count()))errors.push('Roofing project should show the actual screenshot');
 
     }
     if(path==='/'||path==='/our-work/'||path==='/our-work/residential-roofing-and-fascias/'){

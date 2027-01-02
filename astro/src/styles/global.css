@@ -1460,3 +1460,34 @@
  .blog-search-control input{font-size:1rem}
  .blog-search-status{text-align:left}
 }
+
+/* Header navigation: a labelled scrollable panel sized to the visible viewport. */
+.desktop-nav summary .nav-chevron,.mobile-menu summary .nav-chevron{flex:0 0 auto;display:inline-block;vertical-align:middle;transition:transform .2s ease}
+.desktop-nav details[open]>summary .nav-chevron,.mobile-menu details[open]>summary .nav-chevron{transform:rotate(180deg)}
+.desktop-info-menu .info-dropdown a{white-space:normal}
+.desktop-trades-menu .trades-dropdown,.desktop-info-menu .info-dropdown{max-height:min(64dvh,580px);overflow-y:auto;overscroll-behavior:contain}
+.desktop-info-menu:not([open])>.info-dropdown,.desktop-trades-menu:not([open])>.trades-dropdown,.mobile-menu:not([open])>nav,.mobile-menu details:not([open])>div{display:none}
+@media(max-width:1100px){
+ .site-header.mobile-nav-open{z-index:1300}
+ .site-header .header-inner{position:relative}
+ .site-header .mobile-menu{position:static;transform:none}
+ .site-header .mobile-menu>summary{min-width:44px;min-height:44px;justify-content:center;align-items:center;border-radius:5px}
+ .site-header .mobile-menu>nav{position:absolute;inset-inline:auto 0;top:calc(100% + 4px);width:min(430px,100%);max-width:100%;max-height:min(var(--nav-available,calc(100dvh - 176px)),650px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;padding:10px;scroll-padding-block:10px}
+ .site-header .mobile-menu nav>a,.site-header .mobile-menu nav details>summary{min-height:44px;padding:12px 14px;line-height:1.4;font-size:1rem}
+ .site-header .mobile-menu nav details a{min-height:44px;display:flex;align-items:center;overflow-wrap:break-word}
+ .site-header .mobile-menu nav a[aria-current="page"],.site-header .mobile-menu nav details>summary.active{color:#9e3c00;background:#fff0e5}
+ .site-header .mobile-menu nav>.mobile-client-signin{margin-top:7px}
+ .site-header .mobile-menu nav>a.mobile-whatsapp{margin-top:8px}
+ .site-header .mobile-menu nav>a:focus-visible,.site-header .mobile-menu nav summary:focus-visible{outline-offset:-3px}
+ .site-header .mobile-menu .mobile-info-menu>summary{font-size:1rem;gap:8px}
+}
+@media(max-width:550px){.site-header .mobile-menu>nav{width:100%;right:0}}
+@media(prefers-reduced-motion:reduce){.nav-chevron{transition:none!important}}
+.desktop-work-menu{position:relative;flex:none}
+.desktop-work-menu>summary{display:flex;align-items:center;gap:7px;cursor:pointer;list-style:none;font:400 1rem/1.4 'Open Sans',Arial,sans-serif;color:var(--navy);white-space:nowrap;padding:12px 0}
+.desktop-work-menu>summary::-webkit-details-marker{display:none}
+.desktop-work-menu>summary:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
+.desktop-work-menu:not([open])>.info-dropdown{display:none}
+.desktop-work-menu>.info-dropdown{right:auto;left:0;width:235px;max-height:min(64dvh,580px);overflow-y:auto}
+.desktop-nav .desktop-work-menu .info-dropdown a{display:block;white-space:normal;border-radius:5px;font:600 .97rem/1.35 'Open Sans',Arial,sans-serif;color:var(--navy);padding:12px 13px;text-decoration:none}
+.desktop-nav .desktop-work-menu .info-dropdown a:hover,.desktop-nav .desktop-work-menu .info-dropdown a[aria-current="page"]{background:#fff0e5;color:#9e3c00}

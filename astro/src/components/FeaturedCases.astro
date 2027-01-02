@@ -1,0 +1,77 @@
+---
+import {caseStudies,casePath} from '../data/case-studies';
+interface Props {id?:string; compact?:boolean;}
+const {id='case-studies',compact=false}=Astro.props;
+---
+<section class:list={['featured-cases',{'featured-cases--compact':compact}]} id={id} aria-labelledby={id+'-heading'}>
+ <div class="container">
+  <div class="case-hub-intro">
+   <div><h2 id={id+'-heading'}>Real website rebuilds and search visibility</h2><p>Three real projects from the team behind UK Trade Websites and Prunus Media. Explore the original design evidence, live websites and dated search visibility figures.</p></div>
+   {id!=='case-studies'&&<a href="/our-work/#case-studies" class="btn btn-outline">Browse all case studies</a>}
+  </div>
+  <div class="case-card-list">
+   {caseStudies.map(study=><article class="case-feature-card" style={'--case-accent:'+study.accent}>
+    <a class="case-feature-image" href={casePath(study.slug)} aria-label={'Read the '+study.name+' case study'}>
+      <img src={study.image} alt={study.imageAlt} width="1440" height={study.imageHeight} loading="lazy" decoding="async"/>
+      <span class="case-image-action">Read case study</span>
+    </a>
+    <div class="case-feature-copy">
+     <p class="case-sector">{study.sector}</p>
+     <h3><a href={casePath(study.slug)}>{study.name}</a></h3>
+     <p>{study.headline}</p>
+     <div class="case-feature-metric"><strong>+{study.increase}%</strong><span>Google search impressions<br/><small>3–30 Dec vs 5 Nov–2 Dec 2026</small></span></div>
+     <a href={casePath(study.slug)} class="btn btn-primary">Read case study</a>
+     <a href={study.website} class="case-live-link" target="_blank" rel="noopener noreferrer">Visit live website</a>
+    </div>
+   </article>)}
+  </div>
+  <p class="case-caption">Source: Google Search Console, equal 28-day periods. Impressions measure appearances in Google search results, not website visits, enquiries or sales.</p>
+ </div>
+</section>
+<style>
+.featured-cases{padding:clamp(55px,8vw,110px) 0;background:#fff;scroll-margin-top:100px}
+.case-hub-intro{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;margin-bottom:35px}
+.case-hub-intro h2{max-width:720px;font-size:clamp(2rem,4vw,3rem);color:var(--navy)}
+.case-hub-intro p{max-width:720px;margin:0;color:var(--muted);font-size:1.05rem}
+.case-hub-intro>.btn{flex-shrink:0}
+.case-card-list{display:grid;gap:24px}
+.case-feature-card{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);align-items:stretch}
+.case-feature-card:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.24fr)}
+.case-feature-card:nth-child(even) .case-feature-image{order:2}
+.case-feature-card .case-feature-image{display:flex;align-items:center;position:relative;isolation:isolate;background:#dfe8ee;overflow:hidden;min-height:300px;padding:25px}
+.case-feature-image img{display:block;width:100%;height:auto;aspect-ratio:1440 / 950;object-fit:contain;object-position:center;box-shadow:0 14px 30px #1e3a5f26;border-radius:5px;transition:transform .35s ease}
+.case-feature-image:hover img,.case-feature-image:focus-visible img{transform:scale(1.035)}
+.case-image-action{position:absolute;bottom:16px;left:16px;background:var(--navy);color:white;padding:9px 14px;border-radius:4px;opacity:0;transition:opacity .2s}
+.case-feature-image:hover .case-image-action,.case-feature-image:focus-visible .case-image-action{opacity:1}
+.case-feature-copy{padding:clamp(25px,4vw,55px);border-top:5px solid var(--case-accent)}
+.case-sector{font-size:.84rem;font-weight:700;color:#526477;margin-bottom:12px}
+.case-feature-copy h3{color:var(--navy);font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:17px}
+.case-feature-copy h3 a{color:inherit;text-decoration:none}
+.case-feature-copy h3 a:hover{text-decoration:underline;text-underline-offset:.16em}
+.case-feature-copy>p:not(.case-sector){color:#34475d}
+.case-feature-metric{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:24px 0;border-block:1px solid var(--line);padding:19px 0}
+.case-feature-metric strong{font:800 clamp(2rem,4vw,3.35rem)/1 'Montserrat',sans-serif;color:var(--navy)}
+.case-feature-metric span{font-size:.88rem;color:#34475d;font-weight:600}
+.case-feature-metric small{font-weight:400;font-size:.78rem}
+.case-live-link{display:inline-flex;align-items:center;min-height:44px;margin:8px 0 0 12px;text-underline-offset:3px;font-weight:600}
+.case-caption{margin:22px 0 0;font-size:.83rem;color:#526477}
+.featured-cases--compact .case-card-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.featured-cases--compact .case-feature-card{display:flex;flex-direction:column}
+.featured-cases--compact .case-feature-card .case-feature-image{order:0;min-height:0;padding:12px}
+.featured-cases--compact .case-feature-copy{padding:22px;flex:1}
+.featured-cases--compact .case-feature-copy h3{font-size:1.4rem}
+@media(max-width:800px){
+.case-feature-card,.case-feature-card:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.case-feature-card .case-feature-image{padding:16px;min-height:0}
+.featured-cases--compact .case-card-list{grid-template-columns:1fr}
+.featured-cases--compact .case-feature-card{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:580px){
+.case-hub-intro{align-items:flex-start;flex-direction:column}
+.case-feature-card,.case-feature-card:nth-child(even),.featured-cases--compact .case-feature-card{grid-template-columns:minmax(0,1fr)}
+.case-feature-card:nth-child(even) .case-feature-image{order:0}
+.case-live-link{margin-left:10px}
+.case-feature-image img{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){.case-feature-image img,.case-image-action{transition:none!important}}
+</style>

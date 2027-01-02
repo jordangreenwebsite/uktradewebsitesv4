@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const root=path.resolve(process.cwd(),'dist');
-const pages=['','about-us','contact-us','our-work','our-work/concepts','our-work/residential-roofing-and-fascias','our-process','pricing','privacy-policy','thank-you',
+const pages=['','about-us','contact-us','our-work','our-work/concepts','our-work/residential-roofing-and-fascias','our-work/pp-power-detailing','our-work/response-training','our-process','pricing','privacy-policy','thank-you',
  'websites-for-plumbers','websites-for-electricians','websites-for-window-cleaners','websites-for-painters',
  'websites-for-floor-cleaners','websites-for-roofers','websites-for-builders','websites-for-landscapers',
  'websites-for-plasterers','websites-for-driveway-cleaners','websites-for-pressure-washers',
@@ -102,8 +102,15 @@ if(!privacyHtml.includes('<!--email_off-->')||!privacyHtml.includes('<!--/email_
 
 const ourWorkHtml=fs.readFileSync(path.join(root,'our-work','index.html'),'utf8');
 if(!ourWorkHtml.includes('role="tablist"'))errors.push('Our Work project tabs missing');
-if((ourWorkHtml.match(/<button\b[^>]*role="tab"/g)||[]).length!==24)errors.push('Our Work must contain 24 project tabs');
+if((ourWorkHtml.match(/<button\b[^>]*role="tab"/g)||[]).length!==25)errors.push('Our Work must contain 25 project tabs');
 if(!ourWorkHtml.includes('Route 8 Barbers')||!ourWorkHtml.includes('href="/our-work/concepts/"'))errors.push('Route 8 feature or concept gallery link missing');
+for(const slug of ['residential-roofing-and-fascias','pp-power-detailing','response-training']){
+ const route='/our-work/'+slug+'/';
+ const detail=fs.readFileSync(path.join(root,'our-work',slug,'index.html'),'utf8');
+ if(!ourWorkHtml.includes('href="'+route+'"')||!indexHtml.includes('href="'+route+'"'))errors.push('Case study discovery link missing: '+slug);
+ if(!detail.includes('Measured Google search visibility')||!detail.includes('Google Search Console')||!detail.includes('not a count of website visits'))errors.push('Case-study measures must be clearly sourced: '+slug);
+ if(!detail.includes('case-device')||!detail.includes('case-chart'))errors.push('Case study visual proof missing: '+slug);
+}
 const galleryHtml=fs.readFileSync(path.join(root,'our-work','concepts','index.html'),'utf8');
 if(!galleryHtml.includes('Design concept')||!galleryHtml.includes('See concept build'))errors.push('Concept gallery content missing');
 const conceptLinks=[...galleryHtml.matchAll(/href="https:\/\/uktradewebsites\.co\.uk\/concept-websites\/([a-z0-9-]+)\/"/g)].map(hit=>hit[1]);
@@ -116,7 +123,7 @@ for(const slug of conceptLinks){
  if(!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex[^"']*nofollow/i.test(html))errors.push('Concept preview missing noindex/nofollow: '+slug);
 }
 
-for(const name of ['J Piper Cleaning Services','Residential Roofing &amp; Fascias','PP Power Detailing','Caring Companions Pet Care','Katie’s Flower Hut','Prunus Certificates','My Sweet Pea Flowers','Hush Bake']){
+for(const name of ['J Piper Cleaning Services','Residential Roofing &amp; Fascias','PP Power Detailing','Caring Companions Pet Care','Katie’s Flower Hut','Prunus Certificates','My Sweet Pea Flowers','Hush Bake','Response Training']){
  if(!ourWorkHtml.includes(name))errors.push('Our Work project missing: '+name);
 }
 if(!ourWorkHtml.includes('https://prunusmedia.com/our-work/'))errors.push('Portfolio project details links missing');

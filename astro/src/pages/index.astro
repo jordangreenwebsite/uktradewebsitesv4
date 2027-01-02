@@ -3,6 +3,7 @@ import Layout from '../layouts/BaseLayout.astro';
 import Pricing from '../components/Pricing.astro';
 import ContactForm from '../components/ContactForm.astro';
 import PortfolioCard from '../components/PortfolioCard.astro';
+import FeaturedCases from '../components/FeaturedCases.astro';
 import RoofingCaseStudy from '../components/RoofingCaseStudy.astro';
 import {site,portfolio} from '../data/site';
 import {trades} from '../data/trades';
@@ -61,6 +62,7 @@ import {trades} from '../data/trades';
       <div class="feature-panel" style="margin-top:28px"><p class="eyebrow">Full website concept</p><h3>Route 8 Barbers</h3><p>A premium multi-page design proposal with shop locations, barbering services and community pages. Not the official website.</p><a href="/our-work/" class="btn btn-outline">Explore our work</a></div>
     </div>
   </section>
+  <FeaturedCases compact={true}/>
   <RoofingCaseStudy id="featured-roofing-rebuild" compact={true}/>
   <section class="section section-light">
     <div class="container split-grid">

@@ -8,7 +8,7 @@ interface Props { title: string; description?: string; path?: string; noindex?: 
 const { title, description=site.description, path=Astro.url.pathname, noindex=false, schema, image=site.logo, imageAlt }=Astro.props;
 const canonical=new URL(path,site.url).href;
 const imageUrl=new URL(image,site.url).href;
-const analyticsEligible=!noindex && (/^\/(?:websites-for-[a-z0-9-]+|blog(?:\/[a-z0-9-]+)?|our-work(?:\/residential-roofing-and-fascias)?|pricing|about-us|our-process|contact-us|privacy-policy)\/$/.test(path) || path==='/');
+const analyticsEligible=!noindex && (/^\/(?:websites-for-[a-z0-9-]+|blog(?:\/[a-z0-9-]+)?|our-work(?:\/(?:residential-roofing-and-fascias|pp-power-detailing|response-training))?|pricing|about-us|our-process|contact-us|privacy-policy)\/$/.test(path) || path==='/');
 const hoursAvailable = {
   '@type': 'OpeningHoursSpecification',
   dayOfWeek: site.contactHours.days.map(day => 'https://schema.org/' + day),

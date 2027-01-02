@@ -1,5 +1,5 @@
 ---
-import {site,nav} from '../data/site';
+import {site} from '../data/site';
 import {trades} from '../data/trades';
 interface Props {path?:string;}
 const {path='/'}=Astro.props;
@@ -10,15 +10,23 @@ const {path='/'}=Astro.props;
     <nav class="desktop-nav" aria-label="Primary navigation">
       <a href="/" aria-current={path==='/'?'page':undefined}>Home</a>
       <details class="desktop-trades-menu">
-        <summary class={(path.startsWith('/websites-for-')||path==='/pricing/')?'active':undefined}>Trade Websites <span aria-hidden="true">⌄</span></summary>
+        <summary class={(path.startsWith('/websites-for-')||path==='/pricing/')?'active':undefined}>Trade Websites <svg class="nav-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="trades-dropdown" role="group" aria-label="Websites by trade">
           <a href="/pricing/" class="pricing-dropdown-link" aria-current={path==='/pricing/'?'page':undefined}>Website Pricing</a>
           {trades.map(trade=><a href={'/'+trade.slug+'/'} aria-current={path==='/'+trade.slug+'/'?'page':undefined}>{trade.search}</a>)}
         </div>
       </details>
-      {nav.filter(item=>item.href!=='/').map(({href,label})=><a href={href} aria-current={path===href?'page':undefined}>{label}</a>)}
+      <details class="desktop-work-menu">
+        <summary class:list={[{'active':path.startsWith('/our-work/')}]} >Our Work <svg class="nav-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="info-dropdown" role="group" aria-label="Work and designs">
+          <a href="/our-work/" aria-current={path==='/our-work/'?'page':undefined}>All projects</a>
+          <a href="/our-work/#case-studies">Case studies</a>
+          <a href="/our-work/concepts/" aria-current={path==='/our-work/concepts/'?'page':undefined}>Concept website designs</a>
+        </div>
+      </details>
+      <a href="/our-process/" aria-current={path==='/our-process/'?'page':undefined}>Our Process</a>
       <details class="desktop-info-menu">
-        <summary class:list={[{'active':path==='/about-us/'||path==='/contact-us/'||path.startsWith('/blog/')}]} aria-label="About, contact and blog">About <span aria-hidden="true">⌄</span></summary>
+        <summary class:list={[{'active':path==='/about-us/'||path==='/contact-us/'||path.startsWith('/blog/')}]} aria-label="About, contact and blog">About <svg class="nav-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="info-dropdown" role="group" aria-label="About and resources">
           <a href="/about-us/" aria-current={path==='/about-us/'?'page':undefined}>About Us</a>
           <a href="/contact-us/" aria-current={path==='/contact-us/'?'page':undefined}>Contact Us</a>
@@ -26,30 +34,34 @@ const {path='/'}=Astro.props;
         </div>
       </details>
     </nav>
-    <a class="header-signin" href={site.clientLoginUrl} aria-label="Client sign in via Prunus Media">Sign In <span aria-hidden="true">→</span></a>
+    <a class="header-signin" href={site.clientLoginUrl} aria-label="Client sign in via Prunus Media">Sign In</a>
     <a class="btn btn-accent header-cta" href={site.buyNowUrl}>Buy Now</a>
     <a class="btn home-mobile-wa" href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
     <details class="mobile-menu">
-      <summary aria-label="Open navigation"><span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span><span>Menu</span></summary>
-      <nav aria-label="Mobile navigation">
+      <summary aria-label="Navigation menu" aria-controls="mobile-navigation"><span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span><span>Menu</span></summary>
+      <nav id="mobile-navigation" aria-label="Mobile navigation">
         <a href="/" aria-current={path==='/'?'page':undefined}>Home</a>
+        <a href="/pricing/" aria-current={path==='/pricing/'?'page':undefined}>Website Pricing</a>
         <details class="mobile-trades-menu">
-          <summary class={(path.startsWith('/websites-for-')||path==='/pricing/')?'active':undefined}>Trade Websites <span aria-hidden="true">⌄</span></summary>
+          <summary class={(path.startsWith('/websites-for-')||path==='/pricing/')?'active':undefined}>Trade Websites <svg class="nav-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="mobile-trades-list">
             <a href="/pricing/" class="pricing-dropdown-link" aria-current={path==='/pricing/'?'page':undefined}>Website Pricing</a>
             {trades.map(trade=><a href={'/'+trade.slug+'/'} aria-current={path==='/'+trade.slug+'/'?'page':undefined}>{trade.search}</a>)}
           </div>
         </details>
-        {nav.filter(item=>item.href!=='/').map(({href,label})=><a href={href} aria-current={path===href?'page':undefined}>{label}</a>)}
+        <a href="/our-work/" aria-current={path==='/our-work/'?'page':undefined}>Our Work</a>
+        <a href="/our-work/#case-studies">Case Studies</a>
+        <a href="/our-work/concepts/" aria-current={path==='/our-work/concepts/'?'page':undefined}>Concept Website Designs</a>
+        <a href="/our-process/" aria-current={path==='/our-process/'?'page':undefined}>Our Process</a>
         <details class="mobile-info-menu">
-          <summary class:list={[{'active':path==='/about-us/'||path==='/contact-us/'||path.startsWith('/blog/')}]} aria-label="About and resources">About <span aria-hidden="true">⌄</span></summary>
+          <summary class:list={[{'active':path==='/about-us/'||path==='/contact-us/'||path.startsWith('/blog/')}]} aria-label="About and resources">About <svg class="nav-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="mobile-info-list">
             <a href="/about-us/" aria-current={path==='/about-us/'?'page':undefined}>About Us</a>
             <a href="/contact-us/" aria-current={path==='/contact-us/'?'page':undefined}>Contact Us</a>
             <a href="/blog/" aria-current={path.startsWith('/blog/')?'page':undefined}>Blog</a>
           </div>
         </details>
-        <a class="mobile-client-signin" href={site.clientLoginUrl}>Sign In <span aria-hidden="true">→</span></a>
+        <a class="mobile-client-signin" href={site.clientLoginUrl}>Sign In</a>
         <a href={site.buyNowUrl}>Buy Now</a>
         <a class="mobile-whatsapp" href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
       </nav>
@@ -57,40 +69,85 @@ const {path='/'}=Astro.props;
   </div>
 </header>
 <script>
-  let last=window.scrollY;
   const header=document.getElementById('site-header');
-  function onScroll(){
+  const mobile=header?.querySelector<HTMLDetailsElement>('.mobile-menu');
+  const panel=mobile?.querySelector<HTMLElement>('nav');
+  const trigger=mobile?.querySelector<HTMLElement>(':scope > summary');
+  const mobileGroups=mobile?.querySelectorAll<HTMLDetailsElement>('nav > details');
+  const desktopGroups=header?.querySelectorAll<HTMLDetailsElement>('.desktop-nav > details');
+  const small=window.matchMedia('(max-width: 1100px)');
+  let last=window.scrollY;
+  const fitPanel=()=>{
+    if(!mobile?.open || !panel)return;
+    const viewport=window.visualViewport;
+    const available=(viewport?.height??window.innerHeight)+(viewport?.offsetTop??0)-panel.getBoundingClientRect().top-12;
+    panel.style.setProperty('--nav-available',Math.max(100,available)+'px');
+  };
+  const closeMobile=(restoreFocus=false)=>{
+    if(!mobile?.open)return;
+    mobile.open=false;
+    mobileGroups?.forEach(group=>group.open=false);
+    if(restoreFocus)trigger?.focus();
+  };
+  const closeDesktop=(restoreFocus=false)=>{
+    desktopGroups?.forEach(group=>{
+      if(group.open && restoreFocus)group.querySelector<HTMLElement>('summary')?.focus();
+      group.open=false;
+    });
+  };
+  const onScroll=()=>{
     const y=window.scrollY;
     header?.classList.toggle('scrolled',y>24);
     if(header?.querySelector('details[open]')){
       header.classList.remove('hide-header');
+      fitPanel();
       last=y;
       return;
     }
     if(y>600&&y>last+8) header?.classList.add('hide-header');
     else if(y<last-5||y<150) header?.classList.remove('hide-header');
     last=y;
-  }
+  };
   window.addEventListener('scroll',onScroll,{passive:true});
-  document.addEventListener('keydown',event=>{
-    if(event.key==='Escape'){
-      header?.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(details=>details.open=false);
-    }
+  window.addEventListener('resize',fitPanel,{passive:true});
+  window.visualViewport?.addEventListener('resize',fitPanel,{passive:true});
+  small.addEventListener('change',()=>{
+    if(small.matches)closeDesktop(); else closeMobile();
+    fitPanel();
   });
-  // Keep the two desktop dropdown menus mutually exclusive.
-  header?.querySelectorAll<HTMLDetailsElement>('.desktop-nav>details').forEach(menu=>{
-    menu.addEventListener('toggle',()=>{
-      if(!menu.open)return;
-      header?.querySelectorAll<HTMLDetailsElement>('.desktop-nav>details[open]').forEach(other=>{
-        if(other!==menu)other.open=false;
-      });
+  mobile?.addEventListener('toggle',()=>{
+    trigger?.setAttribute('aria-expanded',String(mobile.open));
+    header?.classList.toggle('mobile-nav-open',mobile.open);
+    if(mobile.open){
+      closeDesktop();
+      header?.classList.remove('hide-header');
+      if(panel)panel.scrollTop=0;
+      requestAnimationFrame(fitPanel);
+    }else mobileGroups?.forEach(group=>group.open=false);
+  });
+  mobileGroups?.forEach(group=>{
+    group.addEventListener('toggle',()=>{
+      if(group.open)mobileGroups.forEach(other=>{if(other!==group)other.open=false});
+      fitPanel();
     });
   });
-  document.addEventListener('click',event=>{
-    if(event.target instanceof Node){
-      header?.querySelectorAll<HTMLDetailsElement>('.desktop-trades-menu[open], .desktop-info-menu[open], .mobile-menu[open]').forEach(details=>{
-        if(!details.contains(event.target as Node))details.open=false;
-      });
-    }
+  desktopGroups?.forEach(group=>{
+    group.addEventListener('toggle',()=>{
+      if(group.open)desktopGroups.forEach(other=>{if(other!==group)other.open=false});
+    });
   });
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    if(mobile?.open){event.preventDefault();closeMobile(true);}
+    else if(header?.querySelector('.desktop-nav > details[open]')){event.preventDefault();closeDesktop(true);}
+  });
+  document.addEventListener('click',event=>{
+    const target=event.target;
+    if(!(target instanceof Element))return;
+    if(mobile?.open&&(!mobile.contains(target)||target.closest('a')))closeMobile();
+    desktopGroups?.forEach(group=>{
+      if(group.open&&(!group.contains(target)||target.closest('a')))group.open=false;
+    });
+  });
+  onScroll();
 </script>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/BaseLayout.astro';
+import FeaturedCases from '../components/FeaturedCases.astro';
 import ContactForm from '../components/ContactForm.astro';
 import RoofingCaseStudy from '../components/RoofingCaseStudy.astro';
 import {site} from '../data/site';
@@ -27,12 +28,13 @@ const breadcrumbSchema={
       <h1>Our Work</h1>
       <p class="lead">Every business is different. Browse real websites our team has worked on, alongside a separate selection of concept designs that show what's possible for your trade.</p>
       <div class="hero-cta-row">
-        <a class="btn legacy-pill" href="#projects">Browse the projects</a>
+        <a class="btn legacy-pill" href="#case-studies">Read the case studies</a>
         <a class="btn legacy-pill" href="/our-work/concepts/">See our concept builds</a>
         <a class="btn legacy-orange-pill" href="/contact-us/">Ask for a website quote</a>
       </div>
     </div>
   </section>
+  <FeaturedCases/>
   <section class="section our-work-section" id="projects" aria-labelledby="our-work-projects-heading">
     <div class="container">
       <div class="section-heading">
@@ -88,10 +90,10 @@ const breadcrumbSchema={
               <p>{project.description}</p>
               <div class="work-project-actions">
                 {project.website
-                  ? <a href={project.website} class="btn btn-primary" target="_blank" rel="noopener noreferrer">{project.status==='concept'?'Open concept design':project.status==='archived'?'View archived website':'Visit website'} <span class="text-arrow" aria-hidden="true">→</span></a>
+                  ? <a href={project.website} class="btn btn-primary" target="_blank" rel="noopener noreferrer">{project.status==='concept'?'Open concept design':project.status==='archived'?'View archived website':'Visit website'}</a>
                   : <a href="/contact-us/" class="btn btn-outline">Ask about this design</a>}
-                {project.projectDetails&&<a href={project.projectDetails} class="work-price-link" target="_blank" rel="noopener noreferrer">Read project details <span class="text-arrow" aria-hidden="true">→</span></a>}
-                <a href="/pricing/" class="work-price-link">View website packages <span class="text-arrow" aria-hidden="true">→</span></a>
+                {project.projectDetails&&<a href={project.projectDetails} class="work-price-link" target={project.projectDetails.startsWith('/')?undefined:'_blank'} rel={project.projectDetails.startsWith('/')?undefined:'noopener noreferrer'}>{project.projectDetails.startsWith('/')?'Read case study':'Read project details'}</a>}
+                <a href="/pricing/" class="work-price-link">View website packages</a>
               </div>
             </div>
           </article>)}

@@ -1,0 +1,131 @@
+---
+import Layout from '../layouts/BaseLayout.astro';
+import RoofingCaseStudy from './RoofingCaseStudy.astro';
+import FeaturedCases from './FeaturedCases.astro';
+import {casePath,type CaseStudy} from '../data/case-studies';
+interface Props{study:CaseStudy;}
+const {study}=Astro.props;
+const roofing=study.slug==='residential-roofing-and-fascias';
+const max=Math.max(study.previous,study.current);
+const format=(n:number)=>n.toLocaleString('en-GB');
+---
+<Layout title={study.metadataTitle} description={study.metadataDescription} path={casePath(study.slug)} image={study.image} imageAlt={study.imageAlt}>
+ <article class="case-detail" style={'--case-accent:'+study.accent}>
+  <section class="case-hero">
+   <div class="container case-hero-copy">
+    <p class="case-kicker">{study.sector} <span aria-hidden="true">·</span> Real project</p>
+    <h1>{study.name} website redesign</h1>
+    <p class="case-hero-headline">{study.headline}</p>
+    <p class="case-hero-intro">{study.intro}</p>
+    <div class="case-hero-actions"><a href="#search-visibility" class="btn btn-primary">Explore the results</a><a href={study.website} class="btn btn-outline" target="_blank" rel="noopener noreferrer">View live website</a></div>
+   </div>
+   <div class="container case-hero-visual">
+    <figure class="case-device">
+     <div class="case-browser" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+     <img src={study.image} width="1440" height={study.imageHeight} alt={study.imageAlt} fetchpriority="high" decoding="async"/>
+     <figcaption>Rebuilt website</figcaption>
+    </figure>
+    {study.mobile&&<figure class="case-mobile"><img src={study.mobile} width="390" height={study.mobileHeight} alt={'Mobile view of the rebuilt '+study.name+' website'} loading="eager" decoding="async"/><figcaption>Mobile view</figcaption></figure>}
+   </div>
+  </section>
+  <section class="case-facts" aria-label="Project details">
+   <div class="container case-facts-inner"><div><strong>{study.name}</strong><span>Client</span></div><div><strong>{study.location}</strong><span>Business coverage</span></div><div><strong>Website rebuild and SEO</strong><span>Services delivered</span></div></div>
+  </section>
+  <section class="case-narrative container">
+   <div class="case-narrative-lead"><h2>The brief</h2><p>{study.brief}</p></div>
+   <div><h2>What we built</h2><p>{study.approach}</p><ul class="case-deliverables">{study.services.map(service=><li>{service}</li>)}</ul></div>
+  </section>
+  {roofing?<RoofingCaseStudy id="roofing-case-study-details"/>:
+   study.before?<section class="case-archived"><div class="container"><h2>Before and after</h2><div class="case-comparison-grid"><figure><img src={study.before} width="1440" height={study.beforeHeight??580} loading="lazy" alt={'Original '+study.name+' website'}/><figcaption>Original website, reconstructed from archived public-page files</figcaption></figure><figure><img src={study.image} width="1440" height={study.imageHeight} loading="lazy" alt={study.imageAlt}/><figcaption>Rebuilt website</figcaption></figure></div><p>{study.oldNote}</p></div></section>:
+   <section class="case-built"><div class="container case-built-grid"><div><h2>Explore the new website</h2><p>{study.proof}</p><p class="case-caption">{study.oldNote}</p><a href={study.website} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Visit the completed website</a></div><figure><img src={study.image} width="1440" height={study.imageHeight} loading="lazy" decoding="async" alt={study.imageAlt}/><figcaption>Actual rebuilt website</figcaption></figure></div></section>}
+  <section class="case-results" id="search-visibility">
+   <div class="container case-results-grid">
+    <div><h2>Measured Google search visibility</h2><p>Comparing two consecutive 28-day periods, the website appeared in Google search results more often.</p><p class="case-result-number"><strong>+{study.increase}%</strong><span>Google search impressions</span></p><p class="case-result-note">This is search visibility only, not a count of website visits, enquiries or sales. The periods are recent comparisons, not a before-and-after launch measurement.</p></div>
+    <div class="case-chart" aria-label="Google Search Console search impressions">
+     <div class="case-chart-row"><div><span>5 Nov – 2 Dec 2026</span><strong>{format(study.previous)}</strong></div><div class="case-chart-track" aria-hidden="true"><span style={'--bar-width:'+(study.previous/max*100)+'%'}></span></div></div>
+     <div class="case-chart-row case-chart-current"><div><span>3 – 30 Dec 2026</span><strong>{format(study.current)}</strong></div><div class="case-chart-track" aria-hidden="true"><span style={'--bar-width:'+(study.current/max*100)+'%'}></span></div></div>
+     <p class="case-chart-source">Source: Google Search Console. Both windows contain 28 days. Whole-site search impressions.</p>
+    </div>
+    {study.reported&&<div class="case-reported"><h3>Reported customer outcome</h3><p>{study.reported}</p></div>}
+    <div class="case-next"><h3>What comes next</h3><p>{study.next}</p></div>
+   </div>
+  </section>
+  <section class="case-conclusion container">
+   <div><h2>Could your website make a similar improvement?</h2><p>Whether you have an existing website or still need to get online, we can help you plan a clearer, more useful website for your business. Larger bespoke projects are delivered by our wider Prunus Media team.</p></div>
+   <div><a href="/contact-us/" class="btn btn-accent">Talk about your website</a><a href="/pricing/" class="case-live-link">Explore website pricing</a></div>
+  </section>
+  <FeaturedCases id="more-case-studies" compact={true}/>
+ </article>
+</Layout>
+<style>
+.case-detail{--case-accent:var(--orange)}
+.case-detail figure{margin:0}
+.case-hero{padding:clamp(165px,16vw,235px) 0 0;background:linear-gradient(148deg,#ffdfc9 0,#f5f7fa 48%,#e2ebf5 100%);overflow:hidden}
+.case-hero-copy{max-width:1000px;padding-bottom:45px}
+.case-kicker{color:var(--navy);font-size:.86rem;letter-spacing:.04em;font-weight:700;margin-bottom:17px}
+.case-hero h1{font:800 clamp(2.3rem,5vw,4.6rem)/1.08 'Montserrat',sans-serif;color:var(--navy);max-width:970px}
+.case-hero-headline{color:var(--navy);font-size:clamp(1.15rem,2.6vw,1.8rem);font-weight:700;line-height:1.35;max-width:800px}
+.case-hero-intro{font-size:1.08rem;max-width:780px;color:#34475d}
+.case-hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.case-hero-visual{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:0;padding:9px 35px 0}
+.case-device{max-width:100%;width:920px;background:#fff;border:8px solid white;border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -4px 44px #142d5030;overflow:hidden;animation:case-rise .65s ease-out both}
+.case-browser{display:flex;align-items:center;padding:12px;background:#dfe8f0;gap:6px;border-radius:6px 6px 0 0}
+.case-browser span{width:8px;height:8px;border-radius:50%;background:#9cadbd}.case-browser i{margin-left:12px;height:10px;max-width:350px;width:55%;border-radius:4px;background:#f5f7fa}
+.case-device img{width:100%;height:auto;display:block;object-fit:cover}
+.case-device figcaption,.case-mobile figcaption{font-size:.82rem;font-weight:600;color:var(--navy);padding:7px 12px;background:#fff}
+.case-mobile{width:200px;flex:0 0 200px;position:relative;z-index:2;align-self:flex-end;margin-left:-105px!important;margin-bottom:0!important;border:6px solid #172e4b;background:#172e4b;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 8px 36px #142d5050;animation:case-rise .75s .1s ease-out both}
+.case-mobile img{display:block;width:100%;height:auto}
+.case-mobile figcaption{text-align:center}
+@keyframes case-rise{from{opacity:.5;transform:translateY(36px)}to{opacity:1;transform:none}}
+.case-facts{background:var(--navy);color:#fff;padding:32px 0}
+.case-facts-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.case-facts-inner>div+div{border-left:1px solid #ffffff3d;padding-left:24px}
+.case-facts strong{font:700 clamp(.98rem,1.6vw,1.16rem)/1.4 'Montserrat',sans-serif;display:block;margin-bottom:5px}
+.case-facts span{font-size:.85rem;color:#d7e6f6}
+.case-narrative{padding:clamp(55px,8vw,105px) 0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr);gap:clamp(30px,8vw,90px)}
+.case-narrative h2,.case-built h2,.case-results h2,.case-conclusion h2,.case-archived h2{color:var(--navy)}
+.case-narrative p,.case-built p{font-size:1.08rem;color:#34475d}
+.case-deliverables{list-style:none;padding:0}
+.case-deliverables li{padding:12px 14px;border-left:4px solid var(--case-accent);border-bottom:1px solid var(--line);margin:0 0 8px;background:#fff;font-weight:600;color:var(--navy)}
+.case-built,.case-archived{background:#edf2f7;padding:clamp(45px,7vw,85px) 0}
+.case-built-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:35px}
+.case-built figure,.case-archived figure{padding:12px;background:#fff;border-radius:7px;box-shadow:var(--shadow)}
+.case-built figure img,.case-archived figure img{display:block;width:100%;height:auto;border-radius:3px}
+.case-built figcaption,.case-archived figcaption{font-size:.83rem;color:#34475d;margin:9px 4px 2px}
+.case-comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:22px}
+.case-comparison-grid img{aspect-ratio:1440/668;object-fit:contain;object-position:top}
+.case-caption,.case-built p.case-caption{font-size:.86rem;color:#526477}
+.case-results{padding:clamp(55px,8vw,105px) 0;background:#fff;scroll-margin-top:100px}
+.case-results-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:42px;align-items:center}
+.case-result-number{display:flex;flex-direction:column;gap:7px;margin:25px 0}
+.case-result-number strong{font:800 clamp(4rem,9vw,6.5rem)/.95 'Montserrat',sans-serif;color:var(--navy);letter-spacing:-.06em}
+.case-result-number span{font-size:1.2rem;color:var(--navy);font-weight:600}
+.case-result-note,.case-chart-source{font-size:.84rem;color:#526477}
+.case-chart{background:#f5f7fa;border:1px solid var(--line);border-radius:12px;padding:clamp(20px,4vw,40px)}
+.case-chart-row{margin:0 0 25px}
+.case-chart-row>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:9px;color:var(--navy)}
+.case-chart-row strong{font:700 clamp(1.28rem,2.8vw,2rem)/1 'Montserrat',sans-serif}
+.case-chart-row span{font-size:.9rem}
+.case-chart-track{height:22px;border-radius:3px;background:#e0e8ee;overflow:hidden}
+.case-chart-track span{height:100%;display:block;width:var(--bar-width);background:#7e93aa;border-radius:3px}
+.case-chart-current .case-chart-track span{background:var(--navy)}
+.case-chart-source{margin-bottom:0;line-height:1.6}
+.case-next,.case-reported{grid-column:1/-1;border-left:5px solid var(--case-accent);padding:20px 25px;background:#f5f7fa}
+.case-next h3,.case-reported h3{color:var(--navy);margin-bottom:10px}.case-next p,.case-reported p{margin:0}
+.case-conclusion{padding:clamp(48px,6vw,85px) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.case-conclusion>div:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.case-live-link{font-weight:600;text-underline-offset:3px}
+@media(max-width:800px){
+.case-hero-visual{padding-inline:15px}.case-mobile{width:145px;flex-basis:145px;margin-left:-85px!important}
+.case-narrative,.case-built-grid,.case-results-grid,.case-conclusion{grid-template-columns:minmax(0,1fr);gap:30px}
+.case-results-grid{gap:24px}.case-facts-inner{gap:12px}.case-facts-inner>div+div{padding-left:12px}
+}
+@media(max-width:480px){
+.case-hero{padding-top:172px}.case-hero-copy{padding-bottom:30px}
+.case-hero-visual{padding:0;align-items:flex-end}.case-device{border-width:4px}.case-mobile{width:105px;flex-basis:105px;margin-left:-78px!important;border-width:4px;border-radius:9px 9px 0 0}
+.case-browser{padding:7px}.case-device figcaption,.case-mobile figcaption{font-size:.7rem;padding:4px 7px}
+.case-facts-inner{grid-template-columns:1fr;gap:15px}.case-facts-inner>div+div{border:0;border-top:1px solid #ffffff3d;padding:12px 0 0}
+.case-comparison-grid{grid-template-columns:1fr}.case-chart-row>div:first-child{gap:7px}.case-chart-row span{font-size:.8rem}
+}
+@media(prefers-reduced-motion:reduce){.case-device,.case-mobile{animation:none!important}}
+</style>

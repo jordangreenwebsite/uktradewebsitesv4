@@ -1,0 +1,6 @@
+---
+import CaseStudyDetail from '../../components/CaseStudyDetail.astro';
+import {caseStudies} from '../../data/case-studies';
+const study=caseStudies.find(item=>item.slug==='response-training')!;
+---
+<CaseStudyDetail {study}/>
